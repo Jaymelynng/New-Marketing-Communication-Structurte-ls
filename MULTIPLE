@@ -1,0 +1,282 @@
+// components/top-bar.tsx
+"use client"
+
+import { Bell, Search } from 'lucide-react'
+import { Input } from "@/components/ui/input"
+
+export function TopBar({
+platform = "GVGymVision",
+}: { platform?: string }) {
+return (
+  <header
+    role="banner"
+    className="sticky top-0 z-40 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-grayLight px-4 py-3 shadow-[0_12px_24px_rgba(0,0,0,0.10)]"
+    style={{ background: "#adb2c6" /* blueGray */ }}
+  >
+    {/* Brand */}
+    <div className="flex items-center gap-2">
+      <div
+        className="flex h-9 w-9 items-center justify-center rounded-md text-white text-sm"
+        style={{
+          background: "linear-gradient(180deg,#b48f8f,#b38d8f)",
+          boxShadow: "0 6px 14px rgba(180,143,143,0.35)",
+        }}
+        aria-label="Logo GV"
+      >
+        {"GV"}
+      </div>
+      <span className="title-sm font-bold text-white">{platform}</span>
+    </div>
+
+    {/* Center Search */}
+    <div className="relative mx-auto w-full max-w-[640px]">
+      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/80" />
+      <Input
+        placeholder="Search..."
+        aria-label="Search"
+        className="w-full rounded-lg border border-white/30 bg-white/95 pl-9 text-grayMedium placeholder:text-grayMedium/70 shadow-[0_6px_12px_rgba(0,0,0,0.06)]"
+      />
+    </div>
+
+    {/* Notifications */}
+    <button
+      aria-label="Notifications"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/30 bg-white/90 shadow-[0_8px_16px_rgba(0,0,0,0.10)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] transition-shadow"
+    >
+      <Bell className="size-5 text-grayMedium" />
+      <span className="absolute right-2 top-2 inline-block h-2 w-2 rounded-full" style={{ background: "#b48f8f" }} />
+    </button>
+  </header>
+)
+}
+
+// components/left-nav.tsx
+"use client"
+
+import { Camera, Share2, Palette, Calculator, Lightbulb } from 'lucide-react'
+
+export function LeftNav({
+  active = "Ambassador Hub",
+}: {
+  active?: "Dashboard" | "Ambassador Hub" | "Content Ideas Hub"
+}) {
+  const itemBase =
+    "w-full h-11 text-left px-3 py-2 rounded-md text-sm transition-shadow"
+  const neutral =
+    "bg-white border border-grayLight shadow-[0_8px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.10)]"
+  const activeStyles =
+    "text-white shadow-[0_10px_18px_rgba(179,141,141,0.35)] border border-[#b38d8d66]"
+
+  function NavButton({
+    label,
+    isActive,
+  }: {
+    label: string
+    isActive?: boolean
+  }) {
+    return (
+      <button
+        className={`${itemBase} ${isActive ? activeStyles : neutral}`}
+        style={isActive ? { background: "linear-gradient(180deg,#c3a5a5,#b38d8d)" } : {}}
+      >
+        {label}
+      </button>
+    )
+  }
+
+  function ToolTile({
+    label,
+    Icon,
+    comingSoon = false,
+    tint = "rgba(180,143,143,0.22)",
+  }: {
+    label: string
+    Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>
+    comingSoon?: boolean
+    tint?: string
+  }) {
+    return (
+      <div
+        className="flex h-28 flex-col items-center justify-center gap-2 rounded-xl border border-grayLight text-grayMedium shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
+        style={{ background: tint }}
+        aria-disabled={comingSoon ? "true" : "false"}
+      >
+        <Icon className="h-5 w-5 opacity-80" />
+        <div className="text-[13px] font-medium">{label}</div>
+        {comingSoon && (
+          <div className="text-[11px] uppercase tracking-wide text-grayMedium/80">
+            {"Coming Soon"}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  return (
+    <aside
+      className="sticky top-0 hidden h-screen w-[300px] shrink-0 border-r border-grayLight/90 p-5 lg:block overflow-y-auto"
+      style={{
+        background:
+          "linear-gradient(180deg,#d6c5bf 0%, rgba(214,197,191,0.92) 35%, rgba(214,197,191,0.75) 100%)",
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.45)",
+      }}
+      aria-label="Sidebar navigation and toolkit"
+    >
+      {/* Big brand/title at the very top */}
+      <div className="mb-6 flex items-center">
+        <div
+          className="mr-3 inline-flex h-9 w-9 items-center justify-center rounded-md text-white text-sm"
+          style={{
+            background: "linear-gradient(180deg,#b48f8f,#b38d8d)",
+            boxShadow: "0 6px 14px rgba(180,143,143,0.35)",
+          }}
+          aria-label="Logo GV"
+        >
+          {"GV"}
+        </div>
+        <span className="text-[1.25rem] font-extrabold tracking-[0.2px] text-grayMedium">
+          {"GVGymVision"}
+        </span>
+      </div>
+
+      {/* Navigation group with generous spacing */}
+      <div className="overline mb-2">{"Navigation"}</div>
+      <nav className="mb-8 flex flex-col gap-4 text-grayMedium">
+        <NavButton label="Dashboard" isActive={active === "Dashboard"} />
+        <NavButton label="Ambassador Hub" isActive={active === "Ambassador Hub"} />
+        <NavButton label="Content Ideas Hub" isActive={active === "Content Ideas Hub"} />
+      </nav>
+
+      {/* Toolkit panel styled like the screenshot */}
+      <div
+        className="rounded-2xl border border-grayLight p-4 shadow-[0_10px_20px_rgba(0,0,0,0.10)]"
+        style={{ background: "rgba(180,143,143,0.18)" }} /* mauve wash */
+      >
+        <div className="mb-3 flex items-center justify-between">
+          <div className="title-sm font-extrabold text-grayMedium">{"Toolkit"}</div>
+        </div>
+
+        {/* Select a gym */}
+        <div className="mb-4">
+          <label htmlFor="toolkit-gym" className="sr-only">
+            Select a gym
+          </label>
+          <select
+            id="toolkit-gym"
+            className="w-full rounded-md border border-grayLight bg-white px-3 py-2 text-sm shadow-[0_6px_12px_rgba(0,0,0,0.06)]"
+            defaultValue=""
+          >
+            <option value="" disabled>
+              Select a gym
+            </option>
+            <option>GymVision - Downtown</option>
+            <option>GymVision - North</option>
+            <option>GymVision - East</option>
+          </select>
+        </div>
+
+        {/* Tiles grid (2 columns) */}
+        <div className="grid grid-cols-2 gap-3">
+          <ToolTile label="Instagram" Icon={Camera} tint="rgba(180,143,143,0.28)" />
+          <ToolTile label="Facebook" Icon={Share2} tint="rgba(173,178,198,0.28)" />
+          <ToolTile label="Sharepoint" Icon={Share2} tint="rgba(230,230,230,0.9)" />
+          <ToolTile label="Canva" Icon={Palette} tint="#ffffff" />
+          <ToolTile label="Tuition Estimator" Icon={Calculator} comingSoon tint="#ffffff" />
+          <ToolTile label="Submit your tool idea" Icon={Lightbulb} comingSoon tint="#ffffff" />
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+// app/page.tsx
+"use client"
+
+import { LeftNav } from "@/components/left-nav"
+import { SectionCard } from "@/components/section-card"
+import { newsItems } from "@/data/news"
+import { TopBar } from "@/components/top-bar"
+
+export default function Home() {
+return (
+  <div className="min-h-screen bg-[#f7f4f4] text-grayMedium">
+    {/* Fixed Left Sidebar */}
+    <LeftNav active="Ambassador Hub" />
+    {/* Main content offset by sidebar width */}
+    <main className="pl-[260px]">
+      {/* TOP BAR */}
+      <TopBar platform="GVGymVision" />
+
+      {/* ...keep your header row code as-is... */}
+
+      {/* NEWS + (Right rail removed since Toolkit lives in sidebar) */}
+      <section className="px-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6">
+          <SectionCard className="bg-[rgba(180,143,143,0.12)]">  {/* mauve tint */}
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="title-xl font-extrabold text-grayMedium">
+                {"Stats / News & Updates (last 3)"}
+              </h3>
+              <span className="text-sm text-rosePrimary cursor-pointer hover:opacity-90">
+                {"View All News & Resources →"}
+              </span>
+            </div>
+            <ul className="space-y-3 text-sm">
+              {newsItems.slice(0, 3).map((n) => (
+                <li key={n.id} className="rounded-lg border border-grayLight bg-white p-3 shadow-[0_6px_12px_rgba(0,0,0,0.06)]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium">{n.title}</span>
+                    <span className="text-grayMedium">– {n.date}</span>
+                  </div>
+                  <p className="mt-1">{n.preview}</p>
+                </li>
+              ))}
+            </ul>
+          </SectionCard>
+        </div>
+      </section>
+
+      {/* ...your card grid stays the same... */}
+    </main>
+  </div>
+)
+}
+
+// components/section-card.tsx
+import { cn } from "@/lib/utils"
+
+type Tone = "white" | "mauve-tint" | "blue-tint"
+
+export function SectionCard({
+className,
+children,
+padded = true,
+as: Comp = "div",
+tone = "white",
+}: {
+className?: string
+children: React.ReactNode
+padded?: boolean
+as?: any
+tone?: Tone
+}) {
+const toneClass =
+  tone === "white"
+    ? "bg-white"
+    : tone === "mauve-tint"
+    ? "bg-[rgba(180,143,143,0.12)]"
+    : "bg-[rgba(173,178,198,0.14)]" // blue-gray tint
+
+return (
+  <Comp
+    className={cn(
+      "rounded-xl border border-grayLight shadow-[0_8px_16px_rgba(0,0,0,0.08)]",
+      toneClass,
+      padded && "p-4",
+      className
+    )}
+  >
+    {children}
+  </Comp>
+)
+}

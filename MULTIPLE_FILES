@@ -1,0 +1,105 @@
+// components/header.tsx
+"use client"
+
+import { Bell, Search } from 'lucide-react'
+import { Input } from "@/components/ui/input"
+import { cn } from "@/lib/utils"
+import { usePathname } from "next/navigation"
+import { useState } from "react"
+
+export function AppHeader({
+  platformName = "Platform Name",
+}: {
+  platformName?: string
+}) {
+  const pathname = usePathname()
+  const [searchValue, setSearchValue] = useState("")
+
+  const navItems = [
+    { label: "Dashboard", href: "/" },
+    { label: "Ambassador Hub", href: "#" },
+    { label: "Content Ideas Hub", href: "#" },
+  ]
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-grayLight bg-white">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Left: Logo placeholder */}
+        <div className="flex items-center gap-3">
+          <div
+            aria-label="Logo"
+            className="flex h-10 w-10 items-center justify-center rounded-md bg-rosePrimary text-white font-bold"
+          >
+            {"LG"}
+          </div>
+          <span className="text-base font-medium">{platformName}</span>
+        </div>
+
+        {/* Center: Navigation tabs */}
+        <nav className="hidden flex-1 justify-center sm:flex">
+          <ul className="flex items-center gap-6">
+            {navItems.map((item) => {
+              const isActive = item.href !== "#" && pathname === item.href
+              return (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className={cn(
+                      "px-3 py-2 text-sm font-medium transition-colors",
+                      isActive
+                        ? "border-b-2 border-rosePrimary text-rosePrimary"
+                        : "text-grayMedium hover:opacity-90"
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+
+        {/* Right: Search bar + notification icon */}
+        <div className="flex items-center gap-3">
+          <div className="relative hidden md:block">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-grayMedium" />
+            <Input
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+              placeholder="Search…"
+              className="w-[260px] rounded-lg border-grayLight pl-9 text-grayMedium placeholder:text-grayMedium/70"
+            />
+          </div>
+          <button
+            aria-label="Notifications"
+            className={cn(
+              "relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grayLight bg-white hover:opacity-90"
+            )}
+          >
+            <Bell className="size-5" />
+            <span className="absolute right-2 top-2 inline-block h-2 w-2 rounded-full bg-rosePrimary" />
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+// app/page.tsx
+import { AppHeader } from "@/components/header"
+
+export default function Home() {
+  return (
+    <div className="flex">
+      <main className="flex-1">
+        {/* Main content here */}
+      </main>
+      <aside className="h-fit">
+        <div className="sticky top-24 rounded-xl border border-grayLight bg-white p-4 shadow-[0_8px_16px_rgba(0,0,0,0.08)]">
+          <h3 className="mb-2 text-base font-semibold">{"Tools"}</h3>
+          <p className="text-sm text-grayMedium">{"Placeholder tools panel content."}</p>
+        </div>
+      </aside>
+    </div>
+  )
+}

@@ -1,0 +1,182 @@
+// components/top-bar.tsx
+"use client"
+
+import { Bell, Search } from 'lucide-react'
+import { Input } from "@/components/ui/input"
+
+export function TopBar({
+  platform = "GVGymVision",
+}: {
+  platform?: string
+}) {
+  return (
+    <header
+      role="banner"
+      className="sticky top-0 z-40 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-grayLight px-4 py-3 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75 shadow-[0_10px_20px_rgba(0,0,0,0.06)]"
+    >
+      {/* Brand */}
+      <div className="flex items-center gap-2">
+        <div
+          className="flex h-8 w-8 items-center justify-center rounded-md text-white text-sm"
+          style={{
+            background: "linear-gradient(180deg,#b48f8f,#b38d8d)",
+            boxShadow: "0 6px 14px rgba(180,143,143,0.35)",
+          }}
+          aria-label="Logo GV"
+        >
+          {"GV"}
+        </div>
+        <span className="title-lg font-extrabold text-grayMedium">{platform}</span>
+      </div>
+
+      {/* Center Search */}
+      <div className="relative mx-auto w-full max-w-[640px]">
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-grayMedium/70" />
+        <Input
+          placeholder="Search..."
+          className="w-full rounded-lg border-grayLight bg-white/95 pl-9 text-grayMedium placeholder:text-grayMedium/70 shadow-[0_6px_12px_rgba(0,0,0,0.06)]"
+          aria-label="Search"
+        />
+      </div>
+
+      {/* Notifications */}
+      <button
+        aria-label="Notifications"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grayLight bg-white/95 shadow-[0_8px_16px_rgba(0,0,0,0.10)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] transition-shadow"
+      >
+        <Bell className="size-5 text-grayMedium" />
+        <span
+          className="absolute right-2 top-2 inline-block h-2 w-2 rounded-full"
+          style={{ background: "#b48f8f" }}
+        />
+      </button>
+    </header>
+  )
+}
+
+// components/left-nav.tsx
+"use client"
+
+import { Star } from 'lucide-react'
+
+export function LeftNav({
+  active = "Ambassador Hub",
+}: {
+  active?: "Dashboard" | "Ambassador Hub" | "Content Ideas Hub"
+}) {
+  const itemBase =
+    "w-full text-left px-3 py-2 rounded-md text-sm transition-shadow"
+  const neutral =
+    "bg-white border border-grayLight shadow-[0_8px_16px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.10)]"
+  const activeStyles =
+    "text-white shadow-[0_10px_18px_rgba(179,141,141,0.35)] border border-[#b38d8d66]"
+
+  return (
+    <aside
+      className="sticky top-0 hidden h-screen w-[260px] shrink-0 border-r border-grayLight/90 p-4 lg:block overflow-y-auto"
+      style={{
+        background:
+          "linear-gradient(180deg, #ffffff 0%, #d6c5bf22 40%, #ffffff 100%)",
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.6)",
+      }}
+      aria-label="Primary navigation and toolkit"
+    >
+      <div className="overline mb-3">{"Navigation"}</div>
+      <nav className="space-y-2 text-grayMedium">
+        <button
+          className={`${itemBase} ${active === "Dashboard" ? activeStyles : neutral}`}
+          style={active === "Dashboard" ? { background: "#c3a5a5" } : {}}
+        >
+          {"Dashboard"}
+        </button>
+        <button
+          className={`${itemBase} ${active === "Ambassador Hub" ? activeStyles : neutral}`}
+          style={
+            active === "Ambassador Hub"
+              ? { background: "linear-gradient(180deg,#c3a5a5,#b38d8d)" }
+              : {}
+          }
+        >
+          <span className="inline-flex items-center gap-2">
+            <Star className="h-3.5 w-3.5" />
+            {"Ambassador Hub"}
+          </span>
+        </button>
+        <button
+          className={`${itemBase} ${active === "Content Ideas Hub" ? activeStyles : neutral}`}
+          style={active === "Content Ideas Hub" ? { background: "#c3a5a5" } : {}}
+        >
+          {"Content Ideas Hub"}
+        </button>
+      </nav>
+
+      {/* Divider */}
+      <div className="my-4 h-px w-full bg-grayLight" />
+
+      {/* Toolkit moved into side container */}
+      <div>
+        <div className="title-sm mb-2">{"Toolkit"}</div>
+        <div className="space-y-3">
+          {["#ffffff", "#e6e6e6", "#c3a5a5", "#ffffff"].map((bg, i) => (
+            <div
+              key={i}
+              className="h-12 rounded-md border border-grayLight shadow-[0_8px_16px_rgba(0,0,0,0.08)]"
+              style={{ background: bg }}
+              aria-disabled="true"
+              aria-label={`Tool Slot ${i + 1} — disabled`}
+            />
+          ))}
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+// app/page.tsx
+import { TopBar, LeftNav, SectionCard } from "@/components"
+import { newsItems } from "@/data"
+
+export default function Page() {
+  return (
+    <div className="flex">
+      {/* Left Nav */}
+      <LeftNav active="Ambassador Hub" />
+
+      {/* Main Content */}
+      <main className="flex-1">
+        {/* Top Bar */}
+        <TopBar platform="GVGymVision" />
+
+        {/* NEWS (full width now that Toolkit is in the sidebar) */}
+        <section className="px-4">
+          <div className="grid grid-cols-1">
+            <SectionCard>
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="title-xl font-extrabold text-grayMedium">
+                  {"Stats / News & Updates (last 3)"}
+                </h3>
+                <span className="text-sm text-rosePrimary cursor-pointer hover:opacity-90">
+                  {"View All News & Resources →"}
+                </span>
+              </div>
+              <ul className="space-y-3 text-sm">
+                {newsItems.slice(0, 3).map((n) => (
+                  <li
+                    key={n.id}
+                    className="rounded-lg border border-grayLight bg-white p-3 shadow-[0_6px_12px_rgba(0,0,0,0.06)]"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium">{n.title}</span>
+                      <span className="text-grayMedium">– {n.date}</span>
+                    </div>
+                    <p className="mt-1">{n.preview}</p>
+                  </li>
+                ))}
+              </ul>
+            </SectionCard>
+          </div>
+        </section>
+      </main>
+    </div>
+  )
+}
