@@ -1,7 +1,9 @@
 "use client"
 
-import { Bell, Search } from 'lucide-react'
+import { Bell, Search, Shield } from "lucide-react"
 import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
 
 export function TopBar({
   platform = "GymVision",
@@ -38,17 +40,28 @@ export function TopBar({
         />
       </div>
 
-      {/* Notifications */}
-      <button
-        aria-label="Notifications"
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grayLight bg-white/95 shadow-[0_8px_16px_rgba(0,0,0,0.10)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] transition-shadow"
-      >
-        <Bell className="size-5 text-grayMedium" />
-        <span
-          className="absolute right-2 top-2 inline-block h-2 w-2 rounded-full"
-          style={{ background: "#b48f8f" }}
-        />
-      </button>
+      <div className="flex items-center gap-3">
+        <Link href="/admin/login">
+          <Button
+            variant="outline"
+            size="sm"
+            className="hidden sm:flex bg-white/95 border-grayLight shadow-[0_6px_12px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_16px_rgba(0,0,0,0.10)]"
+          >
+            <Shield className="h-4 w-4 mr-2" />
+            Admin
+          </Button>
+        </Link>
+        <button
+          aria-label="Notifications"
+          className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grayLight bg-white/95 shadow-[0_8px_16px_rgba(0,0,0,0.10)] hover:shadow-[0_12px_24px_rgba(0,0,0,0.12)] transition-shadow"
+        >
+          <Bell className="size-5 text-grayMedium" />
+          <span
+            className="absolute right-2 top-2 inline-block h-2 w-2 rounded-full"
+            style={{ background: "#b48f8f" }}
+          />
+        </button>
+      </div>
     </header>
   )
 }

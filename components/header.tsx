@@ -1,10 +1,11 @@
 "use client"
 
-import { Bell, Search } from 'lucide-react'
+import { Bell, Search, Shield } from "lucide-react"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useState } from "react"
+import Link from "next/link"
 
 export function AppHeader({
   platformName = "Platform Name",
@@ -39,10 +40,16 @@ export function AppHeader({
         </div>
         {/* Right */}
         <div className="flex items-center gap-3">
+          <Link href="/admin/login">
+            <Button variant="outline" size="sm" className="hidden sm:flex bg-transparent">
+              <Shield className="h-4 w-4 mr-2" />
+              Admin
+            </Button>
+          </Link>
           <button
             aria-label="Notifications"
             className={cn(
-              "relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grayLight bg-white hover:opacity-90"
+              "relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-grayLight bg-white hover:opacity-90",
             )}
           >
             <Bell className="size-5" />
